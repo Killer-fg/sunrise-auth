@@ -1,0 +1,38 @@
+SUNRISE AUTH - CONECTAR O NOVO BANCO
+==================================
+Site: https://sunrise-auth-alpha.vercel.app
+Projeto Supabase criado: Sunrise Tweaks
+Referencia: qsgnwwarliaxhdlafusj
+Dashboard: https://supabase.com/dashboard/project/qsgnwwarliaxhdlafusj
+
+As tabelas de licencas, comunicados e login desktop JA FORAM instaladas neste
+projeto. Nao execute setup.sql novamente nesse banco.
+
+Na Vercel, abra o projeto correto > Settings > Environment Variables:
+NEXT_PUBLIC_SUPABASE_URL: use o valor presente em .env.example.
+NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY: use o valor presente em .env.example.
+SUPABASE_SECRET_KEY: copie a Secret Key no dashboard do novo Supabase e salve
+como Secret na Vercel. Nao envie essa chave no chat e nao a coloque no GitHub.
+SITE_URL: https://sunrise-auth-alpha.vercel.app
+ADMIN_LOGIN: gabriells9
+ADMIN_EMAIL: gabriells9@admin.sunrise.invalid
+
+Faca redeploy depois de salvar as variaveis. A conexao Vercel disponivel no chat
+nao localizou esse projeto, entao essas variaveis NAO foram preenchidas aqui.
+
+No Supabase Auth, configure Site URL e os templates de confirmacao/recuperacao
+do README. Cadastros de clientes dependem da confirmacao por e-mail e do SMTP.
+
+ADMINISTRADOR: a conta real ainda NAO foi criada. A revisao automatica rejeitou
+publicar um endpoint privilegiado de bootstrap para essa finalidade. Nenhum
+endpoint desse tipo foi publicado. O script padrao scripts/create-admin.mjs usa
+a API oficial do Supabase e pode ser executado com as variaveis locais reais,
+seguindo o README, sem guardar a senha no codigo. Alternativamente, crie o usuario
+no dashboard Auth e atribua role=admin conforme o README.
+
+O login por usuario so funcionara apos a conta correspondente existir no Auth.
+A senha informada no chat nao esta neste pacote nem no repositorio.
+
+PAINEL DESKTOP: a pasta desktop contem a versao 1.3 com login/cadastro/mural.
+Ela bloqueia os ajustes sem autenticacao/licenca valida. Configure e verifique
+o servidor antes de distribuir. Nenhum ajuste do otimizador foi executado aqui.

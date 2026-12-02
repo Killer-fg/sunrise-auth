@@ -21,3 +21,24 @@ Nao executado:
 
 O pacote nao inclui segredos reais, dados de clientes, node_modules ou .next.
 README.md explica configuracao, administrador, limites e integracao.
+
+ATUALIZACAO DESTA ENTREGA
+- Build e TypeScript do portal com anuncios e API de login desktop: passaram.
+- Testes PostgreSQL temporario: login desktop na mesma maquina, recusa de outra
+  maquina, rotacao do token e proibicao de escrita de anuncios por usuario comum.
+- Codigo PowerShell integrado: revisado, nao executado.
+- Conta administrativa real e banco novo: aguardam configuracao/autorizacoes
+  da organizacao e acesso as credenciais de servidor; nao foram simulados.
+
+ESTADO DO SERVIDOR
+- Novo projeto Supabase Sunrise Tweaks criado em sa-east-1, separado do GENZ.
+- Schema de licencas, comunicados e login desktop aplicado com sucesso.
+- RLS ativo nas cinco tabelas. O advisor relata apenas informacao de ausencia
+  de policies; isso e intencional neste desenho: dados passam pela API do servidor
+  e nao sao acessados diretamente por anon/authenticated.
+  Referencia: https://supabase.com/docs/guides/database/database-linter?lint=0008_rls_enabled_no_policy
+- Consulta real confirmou ZERO contas administrativas criadas nesta etapa.
+- O endpoint temporario de criacao administrativa foi rejeitado pela revisao
+  automatica antes da publicacao. Nao existe endpoint de bootstrap publicado.
+- A conexao Vercel atual nao encontra o projeto sunrise-auth-alpha; variaveis
+  reais precisam ser conectadas conforme CONFIGURAR-VERCEL.txt.

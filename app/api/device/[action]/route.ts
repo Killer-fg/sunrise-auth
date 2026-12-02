@@ -14,10 +14,18 @@ export async function POST(req:NextRequest,{params}:{params:Promise<{action:stri
    if(data.error)return result({error:data.error==='RATE_LIMIT'?'Muitas tentativas. Tente mais tarde.':'Código inválido, expirado ou PC já vinculado. Gere outro código ou procure o suporte.'},data.error==='RATE_LIMIT'?429:403);
    return result({token,licenseId:data.license_id,expiresAt:data.expires_at});
   }
-  if(action==='validate') {
+  if(action==='validate'||action==='announcements'||action==='disconnect') {
    if(typeof body.token!=='string'||!/^[a-f0-9]{48}$/.test(body.token))throw new Error('INVALID_REQUEST');
    const {data,error}=await db.rpc('sunrise_validate',{p_token:hash(body.token),p_fingerprint:body.fingerprint});
    if(error)throw error;
+   if(action==='disconnect'&&data.valid){
+    const {error:disconnectError}=await db.from('sunrise_devices').update({token_hash:hash(secret())}).eq('token_hash',hash(body.token)).eq('fingerprint_hash',body.fingerprint);
+    if(disconnectError)throw disconnectError;return result({ok:true});
+   }
+   if(action==='announcements'&&data.valid){
+    const {data:announcements,error:feedError}=await db.from('sunrise_announcements').select('title,body,created_at').eq('published',true).order('created_at',{ascending:false}).limit(10);
+    if(feedError)throw feedError;return result({announcements});
+   }
    return result(data,data.error?429:data.valid?200:403);
   }
   throw new Error('INVALID_REQUEST');

@@ -7,7 +7,9 @@ export async function POST(req:NextRequest) {
   const body=await jsonBody(req), action=body.action;
   const supabase=await sessionClient();
   if(action==='logout') { await supabase.auth.signOut(); return result({ok:true}); }
-  const email=typeof body.email==='string'?body.email.trim():'';
+  const identifier=typeof body.email==='string'?body.email.trim():'';
+  const alias=process.env.ADMIN_LOGIN?.trim();
+  const email=action==='login'&&alias&&identifier.toLowerCase()===alias.toLowerCase()?process.env.ADMIN_EMAIL||'':identifier;
   const password=typeof body.password==='string'?body.password:'';
   const site=process.env.SITE_URL || req.nextUrl.origin;
   if(action==='update') {

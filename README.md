@@ -1,5 +1,48 @@
 # Sunrise Auth
 
+## Atualização: painel integrado e comunicados
+
+- `/painel` permite cadastrar/entrar, resgatar keys e ler o mural do time.
+- `/admin` permite gerar/revogar keys e salvar comunicados como rascunho ou publicados.
+- `desktop/` contém o Sunrise Tweaks **1.3 com acesso integrado**, pronto para distribuir após configurar o servidor. Ele mostra Entrar/Criar conta antes dos ajustes, usa `[C] Minha conta` e `[M] Mural`, e valida a licença também antes de liberar alterações. A senha não é salva no computador.
+- Nenhum otimizador ou login PowerShell foi executado no seu PC.
+
+Para atualizar o banco existente, execute `supabase/announcements.sql` e `supabase/desktop-login.sql` **uma vez**, depois de `setup.sql`. Não reaplique `setup.sql` em um banco já inicializado. A compilação funciona sem credenciais, mas contas/keys/anúncios reais exigem o banco e as variáveis da Vercel configurados.
+
+### Login administrativo por usuário
+
+O alias solicitado é `gabriells9`. Configure no servidor:
+
+```text
+ADMIN_LOGIN=gabriells9
+ADMIN_EMAIL=gabriells9@admin.sunrise.invalid
+```
+
+Esse e-mail interno serve para a autenticação pelo alias. Não recebe recuperação por e-mail. Se preferir recuperação, substitua por um e-mail real sob seu controle antes de criar a conta. A conta não é criada apenas por configurar o alias, e ninguém se torna admin ao se cadastrar com esse nome.
+
+Com as variáveis reais do banco em `.env.local`, o script `scripts/create-admin.mjs` cria uma **conta nova** e já atribui `app_metadata.role=admin`. Recebe a senha pelo stdin; não há senha padrão ou senha armazenada no código. No PowerShell, execute dentro do projeto:
+
+```powershell
+$adminSecret = Read-Host 'Senha do administrador' -AsSecureString
+$adminPointer = [Runtime.InteropServices.Marshal]::SecureStringToBSTR($adminSecret)
+try {
+    @{password=[Runtime.InteropServices.Marshal]::PtrToStringBSTR($adminPointer)} |
+      ConvertTo-Json -Compress |
+      node --env-file=.env.local scripts/create-admin.mjs
+} finally {
+    [Runtime.InteropServices.Marshal]::ZeroFreeBSTR($adminPointer)
+    $adminSecret.Dispose()
+}
+```
+
+O script não promove nem muda senhas de contas já existentes. A senha enviada no chat **não foi colocada nos arquivos ou no GitHub**. Criar a conta real depende do acesso ao novo Supabase e de sua configuração; o projeto local não finge que essa etapa já ocorreu.
+
+### Publicação e entrega
+
+O endereço informado é `https://sunrise-auth-alpha.vercel.app`. Use-o em `SITE_URL`, nos redirecionamentos do Supabase e na configuração do cliente. As atualizações no GitHub podem disparar o redeploy automático da Vercel, mas o banco/variáveis precisam ser conectados separadamente.
+
+Distribua somente os arquivos de `desktop/`, após configurar/testar o servidor. Preserve a pasta `dados` ao atualizar a ferramenta de alguém. Não envie o projeto do servidor nem Secret Keys ao cliente. O login direto exige licença ativa: o administrador pode gerar uma key para sua própria conta caso também queira usar o otimizador. Sair da conta invalida o token e mantém o vínculo do PC; somente o admin libera troca de computador.
+
 Portal de licenças do SUNRISE TWEAKS, preparado para Vercel com Next.js e Supabase. Usa a logo original e a identidade preta, amarela e branca. Não é uma integração com o serviço comercial KeyAuth: é um sistema próprio da Sunrise.
 
 ## O que já existe
