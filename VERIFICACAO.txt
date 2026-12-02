@@ -11,3 +11,12 @@ SUNRISE - VERIFICACAO ATUAL
 - Dashboard autenticado e ativacao completa no Windows nao foram testados com
   credenciais reais nesta revisao. A inspeção visual autenticada depende da sessao.
 - Dominio genzapps.site: sugerido subdominio sunrise.genzapps.site; DNS nao alterado.
+
+REDESIGN ESPORTS
+- Nova arte de hero e retratos ficticios gerados por imagegen.
+- Layout alinhado a referencia: navegacao, tipografia inclinada, laranja, elenco,
+  novidades, otimizacao, key e comunidade.
+- Fontes locais e respectivas licencas incluidas.
+- Elenco/estatisticas reais nao fornecidos: placeholders declarados, sem numeros ficticios.
+- Build/TypeScript aprovados; navegacao, conteudo e largura responsiva inspecionados.
+- Sem alteracao nas permissoes de administrador ou no fluxo de key do cliente.
