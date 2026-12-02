@@ -1,5 +1,5 @@
 #requires -Version 5.1
-# SUNRISE TWEAKS 1.3 -- Windows 10/11. Script interativo: nao importe como modulo.
+# SUNRISE TWEAKS 1.4 -- Windows 10/11. Script interativo: nao importe como modulo.
 # Inicie pelo CMD incluido. Alteracoes exigem selecao e confirmacao no menu.
 $ErrorActionPreference = 'Stop'
 Set-StrictMode -Version 2.0
@@ -256,7 +256,7 @@ function Header([string]$Title) {
     Write-Host ''
 }
 function Home {
-    Header 'PAINEL PRINCIPAL                                                  v1.3'
+    Header 'PAINEL PRINCIPAL                                                  v1.4'
     $items = @(
         'SUNRISE TWEAKS',
         'Ajustes com controle. Protecao antes de alterar.',
@@ -272,7 +272,7 @@ function Home {
         '[F] Reparar / reverter [R] Restauracao',
         '[D] Discord Sunrise   [L] Abrir logo',
         '[P] Novidades         [E] Guia',
-        '[C] Minha conta       [X] Sair',
+        '[C] Minha licenca       [X] Sair',
         '',
         '[M] Mural de anuncios do time',
         'Ponto novo obrigatorio em cada alteracao.'
@@ -676,7 +676,7 @@ function Restore-Point {
 }
 function Notes {
     Header '1.2 PATCH NOTES / SOBRE'
-    Say 'SUNRISE TWEAKS 1.3 | Identidade baseada na logo original amarelo/laranja/branco.'
+    Say 'SUNRISE TWEAKS 1.4 | Identidade baseada na logo original amarelo/laranja/branco.'
     Say 'Novo: Discord, logo no Windows Terminal, menu de jogos e Modo de Jogo reversivel.'
     Say 'Novo: ponto NOVO verificado antes de cada alteracao. Falha/limite bloqueia a acao.'
     Say 'Novo: avisos de reinicio ou novo login exibidos antes da confirmacao.'
@@ -703,7 +703,7 @@ try {
     if (-not (Test-Path -LiteralPath $script:Data)) { [void](New-Item -ItemType Directory -Path $script:Data) }
     if ((Get-Item -LiteralPath $script:Data).Attributes -band [IO.FileAttributes]::ReparsePoint) { throw 'A pasta dados nao pode ser um link.' }
     $script:State = Load-State
-    try { $Host.UI.RawUI.WindowTitle = 'SUNRISE TWEAKS | 1.3'; $Host.UI.RawUI.BackgroundColor = 'Black' } catch { }
+    try { $Host.UI.RawUI.WindowTitle = 'SUNRISE TWEAKS | 1.4'; $Host.UI.RawUI.BackgroundColor = 'Black' } catch { }
     Initialize-Logo
     Log 'SESSAO iniciada'
     $running = $true
@@ -722,7 +722,7 @@ try {
                 'G' { Gaming-Menu }
                 'O' { Assert-SunriseLicense; Optimize-Games }
                 'M' { Header 'MURAL DA SUNRISE'; Show-SunriseAnnouncements }
-                'C' { Header 'MINHA CONTA'; Show-SunriseAccount }
+                'C' { Header 'MINHA LICENCA'; Show-SunriseAccount }
                 'D' { Start-Process $script:Discord; Say 'Convite do Discord aberto no navegador. Nenhuma mensagem foi enviada.' }
                 'L' { Start-Process (Join-Path $script:Root 'logo-sunrise.png') }
                 'E' { Start-Process (Join-Path $script:Root 'LEIA-ME.txt') }

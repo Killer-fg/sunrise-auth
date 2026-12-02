@@ -1,10 +1,17 @@
 import { NextRequest } from 'next/server';
 import { database } from '@/lib/supabase';
-import { failure,jsonBody,result,hash,secret } from '@/lib/security';
+import { failure,jsonBody,result,hash,secret,normalizeKey } from '@/lib/security';
 export async function POST(req:NextRequest,{params}:{params:Promise<{action:string}>}) {
  try {
   const {action}=await params; const body=await jsonBody(req); const db=database();
   if(typeof body.fingerprint!=='string'||!/^[a-f0-9]{64}$/.test(body.fingerprint)) throw new Error('INVALID_REQUEST');
+  if(action==='key'){
+   if(typeof body.key!=='string'||!/^SUNRISE-(?:[A-F0-9]{8}-){4}[A-F0-9]{8}$/.test(normalizeKey(body.key)))return result({error:'Confira o formato da key Sunrise.'},400);
+   const token=secret();const ip=req.headers.get('x-vercel-forwarded-for')?.split(',')[0]?.trim()||'unknown';
+   const {data,error}=await db.rpc('sunrise_key_activate',{p_hash:hash(normalizeKey(body.key)),p_fingerprint:body.fingerprint,p_token:hash(token),p_ip:hash(ip)});
+   if(error)throw error;if(data.error)return result({error:data.error==='RATE_LIMIT'?'Muitas tentativas. Aguarde 15 minutos.':data.error==='KEY_ALREADY_USED'?'Esta key já está vinculada a outro uso. Peça ao suporte para liberar a troca de PC.':data.error==='EXPIRED'?'A licença expirou.':'Key inválida ou revogada.'},data.error==='RATE_LIMIT'?429:403);
+   return result({token,licenseId:data.license_id,expiresAt:data.expires_at});
+  }
   if(action==='activate') {
    if(typeof body.code!=='string'||!/^[a-f0-9]{48}$/.test(body.code.trim())) throw new Error('INVALID_REQUEST');
    // Na Vercel o cabecalho e inserido pela infraestrutura; nao use IP enviado no JSON.

@@ -18,52 +18,41 @@ function Read-SunriseAccessToken {
     $entropy = [Text.Encoding]::UTF8.GetBytes('SUNRISE-TWEAKS-AUTH-v1')
     return [Text.Encoding]::UTF8.GetString([Security.Cryptography.ProtectedData]::Unprotect([IO.File]::ReadAllBytes((Get-SunriseAuthPath)),$entropy,[Security.Cryptography.DataProtectionScope]::CurrentUser))
 }
-function Invoke-SunriseAccountRequest([string]$Action) {
-    $login = (Read-Host $(if($Action -eq 'register'){'Seu e-mail'}else{'E-mail ou usuario'})).Trim()
-    $secure = Read-Host 'Senha (oculta)' -AsSecureString
-    $pointer = [IntPtr]::Zero
-    $plain = $null; $json = $null
-    try {
-        $pointer = [Runtime.InteropServices.Marshal]::SecureStringToBSTR($secure)
-        $plain = [Runtime.InteropServices.Marshal]::PtrToStringBSTR($pointer)
-        $json = @{login=$login;password=$plain;fingerprint=(Get-SunriseFingerprint)} | ConvertTo-Json -Compress
-        try { return Invoke-RestMethod -Uri ($script:SunriseAuthUrl+'/api/desktop/'+$Action) -Method Post -ContentType 'application/json' -Body $json -TimeoutSec 25 -ErrorAction Stop }
-        catch {
-            $message = 'Nao foi possivel acessar. Confira sua conexao e a configuracao do servidor.'
-            if ($_.ErrorDetails -and $_.ErrorDetails.Message) {
-                try { $details=$_.ErrorDetails.Message|ConvertFrom-Json; if($details.error){$message=[string]$details.error} } catch { }
-            }
-            throw $message
-        }
-    } finally {
-        if ($pointer -ne [IntPtr]::Zero) { [Runtime.InteropServices.Marshal]::ZeroFreeBSTR($pointer) }
-        $plain=$null; $json=$null; $secure.Dispose()
-    }
+
+function Assert-SunriseLicense {
+    $json=@{token=(Read-SunriseAccessToken);fingerprint=(Get-SunriseFingerprint)}|ConvertTo-Json -Compress
+    try { $r=Invoke-RestMethod -Uri ($script:SunriseAuthUrl+'/api/device/validate') -Method Post -ContentType 'application/json' -Body $json -TimeoutSec 20 -ErrorAction Stop; if($r.valid -ne $true){throw 'Acesso invalido.'} }
+    catch { throw 'Licenca nao validada. Confira a internet, a validade da key ou fale com o suporte.' }
 }
 function Assert-SunriseAccess {
-    if (Test-Path -LiteralPath (Get-SunriseAuthPath)) {
-        try { Assert-SunriseLicense; return } catch { Write-Host 'A sessao salva nao foi validada. Entre novamente ou procure o suporte.' -ForegroundColor Yellow }
-    }
-    while ($true) {
+    if(Test-Path -LiteralPath (Get-SunriseAuthPath)){try{Assert-SunriseLicense;return}catch{Write-Host 'A ativacao salva nao foi validada.' -ForegroundColor Yellow}}
+    while($true){
         Clear-Host
-        Write-Host '  SUNRISE TWEAKS / ACESSO' -ForegroundColor Yellow
-        Write-Host '  [1] Entrar com minha conta'
-        Write-Host '  [2] Criar uma conta'
-        Write-Host '  [3] Abrir minha conta / resgatar key no site'
-        Write-Host '  [4] Discord / suporte'
+        Write-Host '  S U N R I S E / ATIVACAO' -ForegroundColor Yellow
+        Write-Host '  [1] Ativar com minha key'
+        Write-Host '  [2] Discord / obter key / suporte'
         Write-Host '  [0] Sair'
-        Write-Host '  Uma licenca ativa e necessaria para abrir os ajustes.'
-        try {
-            switch (Read-Host 'Opcao') {
-                '1' { $r=Invoke-SunriseAccountRequest 'login'; Save-SunriseAccessToken $r.token; Assert-SunriseLicense; return }
-                '2' { $r=Invoke-SunriseAccountRequest 'register'; Write-Host $r.message -ForegroundColor Green }
-                '3' { Start-Process ($script:SunriseAuthUrl+'/painel') }
-                '4' { Start-Process 'https://discord.gg/e62xhmZXgk' }
-                '0' { exit 0 }
-                default { Write-Host 'Opcao invalida.' }
+        Write-Host '  Sem cadastro. Sua key fica vinculada a este PC e usuario Windows.'
+        switch(Read-Host 'Opcao'){
+            '1' {
+                $key=(Read-Host 'Cole sua key Sunrise').Trim().ToUpperInvariant()
+                if($key -notmatch '^SUNRISE-(?:[A-F0-9]{8}-){4}[A-F0-9]{8}$'){Write-Host 'Formato da key invalido.' -ForegroundColor Red;[void](Read-Host 'Enter');continue}
+                try{
+                    $json=@{key=$key;fingerprint=(Get-SunriseFingerprint)}|ConvertTo-Json -Compress
+                    $r=Invoke-RestMethod -Uri ($script:SunriseAuthUrl+'/api/device/key') -Method Post -ContentType 'application/json' -Body $json -TimeoutSec 25 -ErrorAction Stop
+                    Save-SunriseAccessToken $r.token
+                    Assert-SunriseLicense
+                    return
+                }catch{
+                    $message='Ativacao nao concluida. Confira a key, a conexao e a configuracao do servidor.'
+                    if($_.ErrorDetails -and $_.ErrorDetails.Message){try{$details=$_.ErrorDetails.Message|ConvertFrom-Json;if($details.error){$message=[string]$details.error}}catch{}}
+                    Write-Host $message -ForegroundColor Red
+                    [void](Read-Host 'Enter para continuar')
+                }finally{$key=$null;$json=$null}
             }
-        } catch { Write-Host $_.Exception.Message -ForegroundColor Red }
-        [void](Read-Host 'Enter para continuar')
+            '2' {Start-Process 'https://discord.gg/e62xhmZXgk'}
+            '0' {exit 0}
+        }
     }
 }
 function Show-SunriseAnnouncements {
@@ -80,19 +69,13 @@ function Show-SunriseAnnouncements {
         }
     } catch { Write-Host 'Mural indisponivel. Confira a conexao e as configuracoes do servidor.' -ForegroundColor Yellow }
 }
+
 function Show-SunriseAccount {
-    Write-Host '[1] Abrir minha conta / keys no site'
-    Write-Host '[2] Sair da conta e fechar o Sunrise'
-    Write-Host '[0] Voltar'
-    switch (Read-Host 'Opcao') {
-        '1' { Start-Process ($script:SunriseAuthUrl+'/painel') }
-        '2' {
-            if ((Read-Host 'Digite SAIR para invalidar esta sessao e fechar') -cne 'SAIR') { return }
-            $json=@{token=(Read-SunriseAccessToken);fingerprint=(Get-SunriseFingerprint)}|ConvertTo-Json -Compress
-            $r=Invoke-RestMethod -Uri ($script:SunriseAuthUrl+'/api/device/disconnect') -Method Post -ContentType 'application/json' -Body $json -TimeoutSec 20 -ErrorAction Stop
-            if (-not $r.ok) { throw 'Nao foi possivel encerrar a sessao.' }
-            Remove-Item -LiteralPath (Get-SunriseAuthPath) -Force
-            exit 0
-        }
-    }
+    Write-Host '  MINHA LICENCA' -ForegroundColor Yellow
+    try{
+        $json=@{token=(Read-SunriseAccessToken);fingerprint=(Get-SunriseFingerprint)}|ConvertTo-Json -Compress
+        $r=Invoke-RestMethod -Uri ($script:SunriseAuthUrl+'/api/device/validate') -Method Post -ContentType 'application/json' -Body $json -TimeoutSec 20 -ErrorAction Stop
+        if($r.valid){Write-Host '  Licenca ativa neste PC.' -ForegroundColor Green;if($r.expires_at){Write-Host ('  Expira em: '+$r.expires_at)}else{Write-Host '  Sem expiracao.'}}else{Write-Host '  Licenca indisponivel.'}
+    }catch{Write-Host '  Nao foi possivel consultar a licenca.' -ForegroundColor Yellow}
+    Write-Host '  Para trocar de PC, procure o administrador no Discord.'
 }

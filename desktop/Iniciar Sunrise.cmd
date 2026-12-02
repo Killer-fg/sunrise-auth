@@ -1,6 +1,6 @@
 @echo off
 setlocal
-title SUNRISE TWEAKS - 1.3
+title SUNRISE TWEAKS - 1.4
 where powershell.exe >nul 2>&1
 if errorlevel 1 (
   echo O Windows PowerShell 5.1 nao foi encontrado.

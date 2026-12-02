@@ -1,190 +1,27 @@
-SUNRISE TWEAKS 1.2
-=================
-Discord: https://discord.gg/e62xhmZXgk
+SUNRISE TWEAKS 1.4 - ATIVACAO POR KEY
+====================================
+Extraia a pasta inteira e abra Iniciar Sunrise.cmd.
+Cliente NAO cria conta e NAO informa e-mail/senha.
+Escolha Ativar com minha key e cole a key enviada pelo administrador.
+A ativacao vincula este PC e usuario Windows. Na mesma maquina, e possivel
+reativar com a mesma key; outro PC depende de liberacao do administrador.
+A validade comeca na primeira ativacao. Licenca revogada ou expirada e negada.
+O token local usa DPAPI. Acesso e validado online na abertura e antes de aplicar
+alteracoes. Sem internet ou servidor disponivel, o acesso permanece bloqueado.
 
-Criado do zero a partir das categorias do menu de referencia, sem codigo ou
-filiacao com Whisky Tweaks. Identidade baseada na logo original fornecida.
-ESTE PACOTE NAO FOI EXECUTADO NEM TESTADO NO SEU PC, conforme solicitado.
-Foi feita somente revisao do codigo-fonte e conferencia dos arquivos do pacote.
-Nenhum ajuste, benchmark, reparo ou alteracao de rede foi executado para cria-lo.
+[C] Minha licenca: estado e validade.
+[M] Mural: comunicados publicados pelo time.
+[D] Discord: https://discord.gg/e62xhmZXgk
 
-COMO ABRIR
-----------
-1. Extraia TODO o ZIP para uma pasta gravavel.
-2. Abra Iniciar Sunrise.cmd. Requer Windows 10/11 e Windows PowerShell 5.1.
-3. Para alterar configuracoes, abra o CMD com Executar como administrador,
-   na MESMA conta Windows dos backups. Sem administrador, use os diagnosticos.
-4. Escolha a categoria, a operacao e leia os efeitos/avisos antes de digitar SIM.
-5. Para sair, X. Nao ha reinicializacao automatica.
-O iniciador usa politica de execucao somente naquele processo PowerShell; nao
-muda a politica permanente nem tenta vencer politicas corporativas.
-Recursos dependem da versao do Windows, do hardware e dos componentes instalados.
+A ferramenta pede confirmacao e verifica um ponto NOVO antes de cada operacao
+de alteracao do Windows. O limite diario do Windows pode bloquear novas operacoes.
+Nenhum reinicio e automatico; o aviso de reinicio/login aparece antes de confirmar.
+F > 1 restaura configuracoes salvas. 6 > 2 recupera temporarios em quarentena.
+Manutencao, remocao de aplicativos e exclusoes manuais nao sao desfeitas por esse
+backup. Ponto de restauracao nao substitui backup pessoal nem reverte tudo.
+Preserve a pasta dados ao atualizar e nao a envie para outros clientes.
+Nao ha promessa de FPS fixo. Ajustes ja aplicados nao acrescentam desempenho.
+Esta versao nao foi executada nem testada no PC do solicitante.
 
-VISUAL E DISCORD
----------------
-Fundo preto, texto branco e detalhes dourados, com o nome SUNRISE TWEAKS.
-Windows Terminal: logo original exibida por caracteres coloridos quando a
-janela tem pelo menos 94 colunas. O PNG original permanece intacto.
-CMD tradicional, janela estreita ou imagem indisponivel: logo em texto.
-L abre a imagem original. D abre o convite do Discord no navegador; nao envia
-mensagem nem entra automaticamente na comunidade. O convite depende do Discord.
-
-PROTECAO OBRIGATORIA
--------------------
-Depois de SIM e ANTES de cada operacao de alteracao, o Sunrise:
-1. Exige administrador e le os numeros dos pontos existentes.
-2. Solicita um ponto com descricao unica, data/hora e identificador.
-3. Confere um ponto NOVO com essa descricao e numero que nao existia antes.
-4. Grava uma identificacao local e somente entao libera a operacao.
-Nao basta o comando terminar sem erro: ponto antigo nao e aceito como novo.
-Falha, aviso, protecao desligada ou ausencia de privilegios bloqueiam a operacao.
-
-IMPORTANTE: o Windows normalmente limita Checkpoint-Computer a um ponto por
-24 horas. Isso pode bloquear ate a segunda operacao do dia. Esta versao NAO
-altera o limite nem reutiliza um ponto anterior, respeitando o pedido de um
-ponto novo antes de cada alteracao. Se falhar, o ajuste permanece bloqueado.
-R > 2 abre a Protecao do Sistema SEM ponto previo para permitir sua configuracao
-inicial MANUAL. O Sunrise nao habilita essa protecao nem muda sua frequencia.
-Menus, diagnosticos, guia, logo e Discord nao precisam de ponto. A gravacao
-local de logs e backups tambem nao e uma alteracao de configuracao do sistema.
-
-Janelas externas recebem protecao ANTES de abrir. Os cliques posteriores nelas
-sao MANUAIS: o Sunrise nao monitora nem cria outro ponto a cada clique no Windows.
-Um ponto NAO garante que nada dara errado, nao substitui backup pessoal e nao e
-copia dos arquivos apagados por limpeza ou dos dados de apps desinstalados.
-A quarentena tem recuperacao propria; exclusoes manuais do Windows nao tem backup
-Sunrise. Um ponto protege a operacao inteira, que pode conter varios valores.
-
-REINICIO E LOGIN: AVISO ANTES DA CONFIRMACAO
-------------------------------------------
-Mouse/interface: pode exigir sair e entrar na conta.
-Modo de Jogo e captura: feche e reabra os jogos.
-Preferencia de GPU/otimizacoes de janela: reabra o jogo.
-Agendamento de GPU, se alterado manualmente: pode exigir reiniciar o PC.
-DISM/SFC: podem exigir reinicio; salve arquivos antes de continuar.
-Restauracao do Sistema: o assistente do Windows pode reiniciar o PC.
-O Sunrise nao reinicia automaticamente. DISM usa /NoRestart; codigo 3010 gera
-aviso de reinicio manual. Nao desligue o PC durante manutencao em andamento.
-
-CATEGORIAS E OPERACOES
----------------------
-01 Sistema: desativa transparencia ou captura Xbox/Game DVR, com backup;
-   abre efeitos visuais manualmente. Captura desativada afeta gravacoes.
-02 Energia: COPIA o plano ativo e configura CPU na tomada, minimo 5%/maximo 100%.
-   Preserva parametros de bateria/outros ajustes. O plano original nao e editado.
-   Se o maximo ja era 100%, nao espere beneficio novo. Pode aumentar calor/consumo.
-03 Teclado/mouse: aceleracao do ponteiro desativada, reversivel, com novo login;
-   propriedades manuais. Nao muda DPI/polling rate; raw input pode ignorar o ajuste.
-04 GPU: diagnostico de placa/driver, preferencias graficas e Modo de Jogo manuais,
-   desativacao reversivel de captura. Nao altera drivers, BIOS, clocks ou VRAM.
-05 CPU: identificacao, tempo ACUMULADO de CPU por processo e menu de energia.
-   Tempo acumulado nao e uso instantaneo.
-06 Limpeza: QUARENTENA para arquivos avulsos do TEMP do usuario sem atualizacao
-   ha 7 dias. Ignora subpastas/links e arquivos que nao consegue mover.
-   TEMP personalizado e recusado. Recuperacao nao sobrescreve arquivos existentes.
-   Quarentena no mesmo disco NAO libera espaco; preserva recuperacao.
-   Para liberar espaco, abre limpeza MANUAL do Windows. Revise Downloads/Lixeira;
-   essa exclusao nao e desfeita pelo backup de configuracoes Sunrise.
-07 Debloat: sugestoes/instalacoes sugeridas desativadas com backup; versoes podem
-   ignorar ajustes antigos. Acesso a apps e inicializacao. Nao desliga servicos
-   essenciais, antivirus, firewall ou Windows Update.
-08 Armazenamento: volumes, analise e manutencao do volume do Windows via operacao
-   padrao de Optimize-Volume conforme a midia. Nao forca desfragmentacao em SSD.
-   Manutencao nao e revertida pelo backup de configuracoes.
-09 Memoria: RAM disponivel e maiores processos; ferramentas MANUAIS de revisao.
-   Nao fecha programas sozinho, purga cache/standby nem desativa paginacao.
-10 Extras/QOL: exibir extensoes (reversivel), logs/backups e notificacoes.
-11 Aplicativos: remove UM app opcional escolhido do usuario atual. Lista:
-   Bing News, Bing Weather, Solitaire, Get Help, Get Started, Clipchamp e Feedback
-   Hub, quando presentes/removiveis. Pode apagar dados do app. Nao e desfeito por
-   F > 1. Reinstalacao depende da Microsoft Store e da disponibilidade do app.
-12 Rede: adaptadores/DNS, limpeza de cache DNS protegida, consulta de dominio e
-   propriedades manuais. Nao altera Wi-Fi, MTU, TCP ou DNS configurado.
-   Limpar cache resolve alguns problemas de resolucao; nao promete menos ping.
-
-G DESEMPENHO EM JOGOS
---------------------
-1. Ativa AutoGameModeEnabled, configuracao do Modo de Jogo do Windows, reversivel.
-2. Desativa captura Xbox/Game DVR, reversivel; perde gravacao enquanto ativo.
-3. Perfil de CPU na tomada, para remover limite abaixo de 100% se ele existia.
-4. Assistente MANUAL de GPU: adicionar .exe real do jogo e selecionar Alto
-   desempenho quando houver mais de uma GPU. No Windows 11, verificar
-   Otimizacoes para jogos em janela, para jogos DX10/DX11 compativeis.
-5. Inicializacao MANUAL: revisar apps opcionais para reduzir carga concorrente.
-Configuracoes que ja tem o valor solicitado nao sao reaplicadas.
-Nao existe porcentagem ou numero de FPS prometido. Modo de Jogo pode ajudar
-quando ha disputa por recursos; GPU correta pode ajudar se o jogo usava outra
-placa. Captura/inicializacao so fazem diferenca se consumiam recursos relevantes.
-Compare a mesma cena, resolucao, configuracoes e temperatura antes/depois.
-Compatibilidade e ganhos NAO foram medidos neste PC, conforme solicitado.
-
-F REPARAR / REVERTER
--------------------
-Restaura valores salvos e plano anterior; depois remove a copia de energia.
-Inclui verificacao SFC, reparos DISM/SFC e assistente de Restauracao do Sistema.
-DISM pode baixar arquivos de reparo da Microsoft. Tudo exige confirmacao/protecao.
-R cria um ponto isolado ou abre Protecao do Sistema para configuracao manual.
-P Novidades. E Guia. D Discord. L Logo. X Sair.
-
-BACKUP E ATUALIZACAO DA VERSAO 1.0
----------------------------------
-A pasta dados e criada ao abrir e pertence ao usuario Windows:
-- configuracoes.json: primeiros valores originais de Registro e GUIDs de energia.
-- ponto-*.json: identificacao dos pontos NOVOS confirmados.
-- sunrise.log: operacoes e falhas, localmente.
-- quarentena-*: temporarios e manifestos de recuperacao.
-- app-removido-*.json: identificacao de remocoes solicitadas.
-F > 1 restaura configuracoes; 6 > 2 recupera temporarios.
-Se houver conflito na recuperacao, o arquivo permanece na quarentena.
-O formato de backup e compativel com 1.0. Feche a ferramenta e substitua APENAS
-os arquivos do aplicativo na pasta antiga. PRESERVE dados, nao a sobrescreva.
-O ZIP novo nao inclui seus dados, logs ou backups pessoais.
-Se ocorrer falha parcial, etapas anteriores podem estar aplicadas. Preserve
-backups/pontos para tentar recuperar. Reaplicar nao substitui o primeiro valor
-original salvo. Restaurar pode sobrescrever mudancas manuais posteriores nesses
-mesmos valores. Nao use copias independentes com historicos diferentes no PC.
-
-REFERENCIAS TECNICAS
--------------------
-https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.management/checkpoint-computer?view=powershell-5.1
-https://learn.microsoft.com/en-us/windows/win32/sr/calling-srsetrestorepoint
-https://learn.microsoft.com/en-us/windows/apps/develop/settings/settings-windows-11
-https://support.microsoft.com/en-us/windows/hardware/display-graphics/optimizations-for-windowed-games-in-windows-11
-https://learn.microsoft.com/en-us/windows-hardware/design/device-experiences/powercfg-command-line-options
-https://learn.microsoft.com/en-us/powershell/module/storage/optimize-volume
-
-SUNRISE TWEAKS 1.2 | Codigo-fonte incluido | Sem atualizacoes automaticas.
-
-NOVO NA VERSAO 1.2: [O] OTIMIZAR PARA JOGOS
------------------------------------------
-No menu principal, O abre uma secao dedicada somente aos ajustes de jogos.
-Opcao 1: ativa Modo de Jogo e desativa captura Xbox/Game DVR em uma operacao.
-Opcao 2: ativa somente Modo de Jogo, sem modificar os ajustes de captura.
-Opcao 3: consulta os valores atuais, sem alterar configuracoes ou criar ponto.
-O perfil 2 NAO reativa uma captura desativada anteriormente: ele a preserva.
-
-Ordem da aplicacao: mostrar efeitos/aviso de reinicio > confirmar SIM > criar e
-verificar UM ponto novo para o conjunto > salvar cada valor original antes de
-muda-lo > aplicar os valores pendentes. Feche e reabra o jogo depois.
-Os perfis nao incluem energia, GPU, mouse, debloat, limpeza ou remocao de apps.
-Esses recursos continuam nos seus menus individuais.
-Valores ja configurados nao sao reaplicados e nao geram ganho novo de desempenho.
-Nao ha promessa de ganho adicional por reaplicar ajustes que ja foram feitos.
-F > 1 restaura TODAS as configuracoes Sunrise salvas, nao apenas este perfil.
-
-O ponto protege a operacao inteira, nao cada valor isoladamente. O limite diario
-do Windows ainda pode bloquear a aplicacao se ja houver um ponto recente.
-O programa nao muda esse limite nem usa um ponto antigo como se fosse novo.
-Se ocorrer falha parcial, alguns valores anteriores podem ter sido aplicados;
-preserve o ponto e a pasta dados para recuperacao.
-A versao 1.2 NAO foi executada nem testada no seu PC. Apenas o codigo e os
-arquivos de entrega foram revisados. Preserve dados ao atualizar a versao antiga.
-
-VERSAO 1.3 - ACESSO INTEGRADO
-Entrar/Criar conta aparece antes dos ajustes. Contas novas precisam confirmar
-e-mail e resgatar key no site. [C] abre a conta/sair. [M] mostra anuncios.
-Senha nao e salva; token usa DPAPI. A licenca e validada online na abertura
-e antes de liberar cada alteracao. Falha de rede/licenca bloqueia a operacao.
-Sair da conta invalida o token, mas mantem o vinculo do PC. Troca so pelo admin.
-Requer site, banco e rotas novas configurados. Nao foi executado neste PC.
-Para atualizar, preserve a pasta dados; nao envie seus backups aos clientes.
+O site Sunrise tem login exclusivo para administradores.
+Cliente utiliza somente sua key no aplicativo.

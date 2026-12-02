@@ -5,6 +5,7 @@ export async function POST(req:NextRequest) {
  try {
   sameOrigin(req); if(!configured()) throw new Error('CONFIGURATION_REQUIRED');
   const body=await jsonBody(req), action=body.action;
+  if(action==='signup')return result({error:'O site tem acesso exclusivo para administradores. Clientes ativam a ferramenta com a key.'},403);
   const supabase=await sessionClient();
   if(action==='logout') { await supabase.auth.signOut(); return result({ok:true}); }
   const identifier=typeof body.email==='string'?body.email.trim():'';
@@ -23,13 +24,9 @@ export async function POST(req:NextRequest) {
    await supabase.auth.resetPasswordForEmail(email,{redirectTo:site+'/senha'});
    return result({message:'Se a conta existir, você receberá as instruções no e-mail.'});
   }
-  if(action==='signup') {
-   if(password.length<12||password.length>128) return result({error:'Use uma senha de 12 a 128 caracteres.'},400);
-   const {error}=await supabase.auth.signUp({email,password,options:{emailRedirectTo:site+'/auth/confirm'}});
-   return error?result({error:'Não foi possível cadastrar. Confira os dados ou tente novamente mais tarde.'},400):result({message:'Confira seu e-mail para confirmar o cadastro. Se já tiver conta, entre ou recupere sua senha.'});
-  }
   if(action!=='login'||password.length>128||!password) throw new Error('INVALID_REQUEST');
-  const {error}=await supabase.auth.signInWithPassword({email,password});
+  const {data,error}=await supabase.auth.signInWithPassword({email,password});
+  if(!error&&data.user?.app_metadata?.role!=='admin'){await supabase.auth.signOut({scope:'local'});return result({error:'Acesso exclusivo para administradores.'},403);}
   return error?result({error:'E-mail ou senha inválidos, ou e-mail ainda não confirmado.'},401):result({ok:true});
  } catch(error) { return failure(error); }
 }
