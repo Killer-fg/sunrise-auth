@@ -23,3 +23,7 @@ Create one wide 4-panel contact sheet for an esports website roster placeholder 
 ## Limites de conteúdo
 
 O elenco aparece como **A anunciar**, com aviso dos retratos ilustrativos. Não foram publicados nomes, rankings, vitórias, seguidores, satisfação ou preços inventados. Os links válidos são Discord, download do aplicativo, navegação interna e administração.
+
+## Refinamento minimalista
+
+A pedido do usuário, a página passou a usar mais espaço, tipografia simples e laranja somente nas ações. Retratos do elenco, números fictícios, molduras, brilhos e divisórias decorativas foram retirados da interface. Uma arte do hero foi preservada de forma contida. Foram adicionados explorador interativo de ajustes, instruções de ativação e FAQ. Rolagem lateral foi corrigida; barra vertical usa tom neutro. Fades são curtos e respeitam redução de movimento.

@@ -20,3 +20,11 @@ REDESIGN ESPORTS
 - Elenco/estatisticas reais nao fornecidos: placeholders declarados, sem numeros ficticios.
 - Build/TypeScript aprovados; navegacao, conteudo e largura responsiva inspecionados.
 - Sem alteracao nas permissoes de administrador ou no fluxo de key do cliente.
+
+REFINAMENTO MINIMALISTA
+- Build/TypeScript aprovados.
+- Troca de abas do explorador e abertura de FAQ verificadas no navegador.
+- Largura desktop: viewport 703px, documento 693px; celular: viewport 390px,
+  documento 380px. Sem excesso de largura/rolagem lateral.
+- Removidos retratos de elenco, molduras e divisorias laranjas da pagina principal.
+- Nenhum ajuste do otimizador executado.
