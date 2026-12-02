@@ -27,3 +27,7 @@ O elenco aparece como **A anunciar**, com aviso dos retratos ilustrativos. Não 
 ## Refinamento minimalista
 
 A pedido do usuário, a página passou a usar mais espaço, tipografia simples e laranja somente nas ações. Retratos do elenco, números fictícios, molduras, brilhos e divisórias decorativas foram retirados da interface. Uma arte do hero foi preservada de forma contida. Foram adicionados explorador interativo de ajustes, instruções de ativação e FAQ. Rolagem lateral foi corrigida; barra vertical usa tom neutro. Fades são curtos e respeitam redução de movimento.
+
+## Direcao atual: segunda referencia de otimizacao
+
+O usuario rejeitou a versao minimalista. Foi restaurada a composicao compacta de performance: hero cinza com titulo laranja inclinado, processador/circuitos em SVG, cards escuros de funcionalidades e linhas discretas. A ilustracao e geometria tecnica de interface, sem numeros de benchmark. Foram mantidos o seletor de ajustes e o guia de ativacao; adicionados busca de FAQ e botao de copiar convite. Nenhum elenco ou resultado ficticio publicado. Mantida a correcao da rolagem lateral.

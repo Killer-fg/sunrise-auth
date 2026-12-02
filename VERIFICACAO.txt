@@ -28,3 +28,10 @@ REFINAMENTO MINIMALISTA
   documento 380px. Sem excesso de largura/rolagem lateral.
 - Removidos retratos de elenco, molduras e divisorias laranjas da pagina principal.
 - Nenhum ajuste do otimizador executado.
+
+REFERENCIA DE OTIMIZACAO
+- Build e TypeScript aprovados.
+- Busca de FAQ: termo Windows retornou tres respostas pertinentes.
+- Copiar convite: confirmacao de sucesso observada no navegador.
+- Celular: documento 380px para viewport 390px; sem rolagem lateral.
+- Fluxos administrativos e key do cliente preservados.
