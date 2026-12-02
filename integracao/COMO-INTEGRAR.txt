@@ -1,0 +1,41 @@
+INTEGRACAO SUNRISE TWEAKS
+========================
+Este modulo foi preparado, NAO executado no seu PC.
+Nao substitui os pontos de restauracao nem altera ajustes de desempenho.
+
+1. Publique/configure o site conforme README.md.
+2. Altere SunriseAuthUrl no arquivo Sunrise-License.ps1 para sua URL HTTPS.
+3. Copie Sunrise-License.ps1 para a mesma pasta do Sunrise.ps1.
+4. No Sunrise.ps1, DEPOIS de #requires e ANTES do inicio interativo, adicione:
+
+try {
+    . (Join-Path $PSScriptRoot 'Sunrise-License.ps1')
+    Assert-SunriseLicense
+} catch {
+    Write-Host $_.Exception.Message -ForegroundColor Red
+    exit 1
+}
+
+O cliente cria conta, confirma e-mail, resgata a key e gera o codigo temporario
+no painel. O script pede o codigo apenas na primeira ativacao.
+O token local usa DPAPI CurrentUser. A API recebe somente o hash do identificador
+derivado de MachineGuid+SID, nao o identificador bruto. Isso vincula a mesma conta
+Windows ao mesmo PC; usar outra conta Windows exige liberacao pelo suporte.
+Nao e atestacao de hardware: um cliente modificado pode falsificar esse hash.
+
+VALIDACAO: online a cada abertura, sem modo offline. Se houver falha de rede,
+revogacao ou expiracao, o script nao inicia. Um script ja aberto nao e encerrado
+retroativamente. Se quiser verificar novamente antes de otimizar, chame
+Assert-SunriseLicense imediatamente antes de liberar uma operacao, sem remover
+os pontos/confirmacoes existentes. Nao consulte em loop ou com muita frequencia.
+
+O arquivo Sunrise.ps1 anterior NAO foi bloqueado automaticamente nesta entrega:
+isso evita impedir o acesso antes de voce publicar/configurar o servidor.
+
+Nao distribua o projeto do site nem chaves Secret/Service Role junto ao otimizador.
+Distribua somente o otimizador, logo, guia e o modulo com URL publica configurada.
+
+IMPORTANTE: PowerShell e editavel. A verificacao pode ser removida por quem
+modificar o codigo. Este sistema controla licencas no servidor e reduz o
+compartilhamento casual; nao torna o script inviolavel. Compilar/empacotar
+tambem nao garante isso. Nunca coloque segredos de administrador no cliente.

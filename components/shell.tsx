@@ -1,0 +1,5 @@
+import Link from 'next/link';
+export function Shell({children,admin=false}:{children:React.ReactNode;admin?:boolean}) {
+ return <><header><Link href="/" className="brand"><img src="/logo-sunrise.png" width="58" height="58" alt=""/><span>SUNRISE <b>AUTH</b></span></Link><nav aria-label="Principal"><Link href="/painel">Minha licença</Link>{admin&&<Link href="/admin">Administração</Link>}<a href="https://discord.gg/e62xhmZXgk" target="_blank" rel="noopener noreferrer">Discord</a></nav></header><main id="main">{children}</main><footer><span>SUNRISE TWEAKS</span><span>Seu acesso. Seu computador.</span><Link href="/privacidade">Privacidade</Link></footer></>;
+}
+export function Setup() {return <Shell><section className="setup"><h1>Sunrise pronta para configurar.</h1><p>O visual está disponível. Para ativar contas e licenças, conecte as variáveis do Supabase na Vercel e execute o arquivo <code>supabase/setup.sql</code>.</p><p>As instruções completas estão no README do projeto.</p><a className="button secondary" href="https://discord.gg/e62xhmZXgk">Abrir Discord Sunrise</a></section></Shell>;}

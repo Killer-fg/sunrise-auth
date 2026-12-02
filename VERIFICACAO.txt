@@ -1,0 +1,23 @@
+VERIFICACAO DA ENTREGA - SUNRISE AUTH
+===================================
+
+Concluido:
+- Build de producao Next.js 16.5.0 e verificacao TypeScript sem erros.
+- Testes de banco PostgreSQL/PGlite temporario em memoria: uso unico entre duas
+  contas, repeticao idempotente do resgate na mesma conta, propriedade da licenca,
+  ativacao de PC, consumo unico do codigo, validacao, hash de PC divergente,
+  expiracao, revogacao, liberacao de troca, limite de tentativas e permissoes SQL.
+- Revisao visual no navegador em desktop e largura de celular (390px), incluindo
+  alternancia entre entrar/criar conta e abrir recuperacao de acesso.
+- Conteudo sem transbordamento horizontal na largura de celular conferida.
+
+Nao executado:
+- Cadastro/login, entrega de e-mails e recuperacao completos em Supabase real.
+  Precisam das variaveis, templates e SMTP do seu projeto.
+- Publicacao na Vercel: voce informou que hospedara la; o projeto foi preparado
+  para isso e acompanha instrucoes.
+- Execucao do modulo PowerShell ou de qualquer ajuste do otimizador no seu PC.
+  O modulo de integracao foi entregue como codigo para configurar apos publicar.
+
+O pacote nao inclui segredos reais, dados de clientes, node_modules ou .next.
+README.md explica configuracao, administrador, limites e integracao.

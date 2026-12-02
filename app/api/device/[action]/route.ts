@@ -1,0 +1,25 @@
+import { NextRequest } from 'next/server';
+import { database } from '@/lib/supabase';
+import { failure,jsonBody,result,hash,secret } from '@/lib/security';
+export async function POST(req:NextRequest,{params}:{params:Promise<{action:string}>}) {
+ try {
+  const {action}=await params; const body=await jsonBody(req); const db=database();
+  if(typeof body.fingerprint!=='string'||!/^[a-f0-9]{64}$/.test(body.fingerprint)) throw new Error('INVALID_REQUEST');
+  if(action==='activate') {
+   if(typeof body.code!=='string'||!/^[a-f0-9]{48}$/.test(body.code.trim())) throw new Error('INVALID_REQUEST');
+   // Na Vercel o cabecalho e inserido pela infraestrutura; nao use IP enviado no JSON.
+   const ip=req.headers.get('x-vercel-forwarded-for')?.split(',')[0]?.trim()||'unknown';
+   const token=secret(); const {data,error}=await db.rpc('sunrise_activate',{p_code:hash(body.code.trim()),p_fingerprint:body.fingerprint,p_token:hash(token),p_ip:hash(ip)});
+   if(error)throw error;
+   if(data.error)return result({error:data.error==='RATE_LIMIT'?'Muitas tentativas. Tente mais tarde.':'Código inválido, expirado ou PC já vinculado. Gere outro código ou procure o suporte.'},data.error==='RATE_LIMIT'?429:403);
+   return result({token,licenseId:data.license_id,expiresAt:data.expires_at});
+  }
+  if(action==='validate') {
+   if(typeof body.token!=='string'||!/^[a-f0-9]{48}$/.test(body.token))throw new Error('INVALID_REQUEST');
+   const {data,error}=await db.rpc('sunrise_validate',{p_token:hash(body.token),p_fingerprint:body.fingerprint});
+   if(error)throw error;
+   return result(data,data.error?429:data.valid?200:403);
+  }
+  throw new Error('INVALID_REQUEST');
+ } catch(error) { return failure(error); }
+}
